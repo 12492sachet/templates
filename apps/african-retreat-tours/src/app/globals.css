@@ -1,0 +1,69 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800;900&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-nunito-sans: "Nunito Sans", system-ui, sans-serif;
+  --background: #f5f7fa;
+  --foreground: #141824;
+  --primary: #3874ff;
+  --primary-subtle: #e5edff;
+  --gray-50: #f5f7fa;
+  --gray-100: #eff2f6;
+  --gray-200: #e3e6ed;
+  --gray-600: #6e7891;
+  --gray-800: #3e465b;
+  --gray-900: #31374a;
+  --gray-1100: #141824;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-nunito-sans);
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Phoenix-style: hero overlay */
+.bg-hero-overlay {
+  background: linear-gradient(180deg, rgba(20, 24, 36, 0.5) 0%, rgba(20, 24, 36, 0.75) 100%);
+}
+
+/* Phoenix-style: image card overlay (backdrop-faded) */
+.backdrop-faded {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1rem;
+  background: linear-gradient(to top, rgba(20, 24, 36, 0.9) 0%, rgba(20, 24, 36, 0.3) 50%, transparent 100%);
+  transition: opacity 0.2s;
+}
+
+/* Phoenix-style: image zoom on hover */
+.img-zoom-hover img {
+  @apply transition-transform duration-500;
+}
+.img-zoom-hover:hover img {
+  @apply scale-105;
+}
+
+.container-medium {
+  @apply w-full max-w-[1280px] mx-auto px-4 sm:px-6;
+}
+
